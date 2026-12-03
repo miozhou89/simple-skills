@@ -1,5 +1,13 @@
 # simple-skills
 
+## 1.8.8
+
+### Patch Changes
+
+- improve teach skill
+
+- teach 增强图示教学：每节课至少一张模型图，过程类内容用可翻页的边讲边画，并提供可复制的 diagram.css / diagram.js 组件
+
 ## 1.8.7
 
 ### Patch Changes

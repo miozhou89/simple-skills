@@ -1,0 +1,104 @@
+/* 模型图与分页图：布局、翻页状态、打印。调色板由工作区 assets/course.css 定义。 */
+
+.diagram {
+  margin: 1.75rem 0;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--ink, #1f2328);
+}
+
+.diagram svg text {
+  font-family: inherit;
+}
+
+.diagram figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-2, #57606a);
+}
+
+/* 翻页状态：由 diagram.js 切换 */
+.diagram .is-hidden {
+  display: none;
+}
+
+.diagram .is-past {
+  opacity: 0.4;
+}
+
+.diagram .diagram-mark {
+  fill: none;
+  stroke: var(--marker, #f2c94c);
+  stroke-width: 3;
+}
+
+.diagram[data-diagram-ready="true"]:focus-visible {
+  outline: 2px solid var(--accent, #0969da);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+/* 翻页控制条 */
+.diagram-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink-2, #57606a);
+}
+
+.diagram-bar:empty {
+  display: none;
+}
+
+.diagram-bar button {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ink, #1f2328);
+  background: var(--paper, #f6f8fa);
+  border: 1px solid var(--rule, #d0d7de);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+
+.diagram-bar button:hover:not(:disabled) {
+  color: var(--accent, #0969da);
+  border-color: var(--accent, #0969da);
+}
+
+.diagram-bar button:focus-visible {
+  outline: 2px solid var(--accent, #0969da);
+  outline-offset: 2px;
+}
+
+.diagram-bar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.diagram-progress {
+  min-width: 3.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .diagram .is-hidden {
+    display: initial !important;
+  }
+
+  .diagram .is-past {
+    opacity: 1 !important;
+  }
+
+  .diagram-bar {
+    display: none !important;
+  }
+}

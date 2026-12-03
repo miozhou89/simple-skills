@@ -1,6 +1,6 @@
 ---
 name: teach
-description: 在此工作区内教用户一项新技能或概念。
+description: 在此工作区内教用户一项新技能或概念，每节课用图把模型画出来。
 disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 ---
@@ -60,6 +60,8 @@ argument-hint: "What would you like to learn about?"
 
 每节课程应包含一条提醒：向 agent 提出追问。agent 是他们的老师，可以协助任何不清楚的地方。
 
+每节课程至少有一张**模型图**：把核心概念画出来，而不是用方框装句子。讲一段有先后的事时，图要分页逐步揭示，边讲边画。设计图、写 SVG、检验效果之前先读 [DIAGRAM-TEACHING.md](./DIAGRAM-TEACHING.md)。
+
 ## Assets
 
 课程由可复用**组件**构建，存放在 `./assets/`：样式表、测验小部件、模拟器、绘图辅助工具——任何第二节课可能复用的东西。
@@ -67,6 +69,8 @@ argument-hint: "What would you like to learn about?"
 复用是默认，不是例外。在编写课程之前，先阅读 `./assets/`，基于已有组件构建。当课程需要某个新的、可复用的东西时，把它写成 `./assets/` 中的一个组件并链接它——绝不内联编写未来课程会重复的代码。
 
 共享样式表是每个工作区的第一个组件：每节课都链接它，这些课程因此看起来像一门一致的课程，而不是一堆一次性产物。组件库应随工作区一起成长。
+
+需要分页图时，把本 skill 的 `templates/diagram.css` 和 `templates/diagram.js` 复制到 `./assets/`，课程链接它们；不要每节课再复制或内联。图的设计规则见 [DIAGRAM-TEACHING.md](./DIAGRAM-TEACHING.md)。
 
 ## 使命
 
@@ -104,6 +108,7 @@ argument-hint: "What would you like to learn about?"
 
 - 互动课程，使用测验和轻量的浏览器内任务
 - 引导用户完成一系列真实世界步骤的课程（例如瑜伽体式）
+- 讲回来（teach-back）：让他不看图复述模型或手画草图；下次会话照他讲的画出他的模型，标出错处与遗漏，再画正确的版本
 
 每一种都应基于**反馈循环**，用户在其中收到关于自己表现的反馈。这个反馈循环应尽可能紧凑——立即给出反馈，理想情况下自动给出。
 
@@ -138,3 +143,10 @@ argument-hint: "What would you like to learn about?"
 ## `NOTES.md`
 
 用户有时会表达他们希望被如何教导的偏好，或你应记住的事项。这里就是记录这些偏好的地方，以便你在设计课程或与用户协作时回看。
+
+## 参考文件
+
+| 文件 | 何时读 |
+|---|---|
+| [DIAGRAM-TEACHING.md](./DIAGRAM-TEACHING.md) | 设计任何课程图之前——画什么、怎么分页、技术规格、检验清单 |
+| [templates/diagram.css](./templates/diagram.css)、[templates/diagram.js](./templates/diagram.js) | 首次建立 `./assets/` 图示组件时复制 |

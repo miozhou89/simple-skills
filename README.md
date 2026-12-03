@@ -91,7 +91,7 @@ rm -rf ~/.claude/skills   # 若当初装了这份
 | [skill-translator](./skills/engineering/skill-translator/SKILL.md) | 批量翻译 skills 目录或文档树到目标语言，生成结构一致的副本并执行技能精简 |
 | [verification-before-completion](./skills/engineering/verification-before-completion/SKILL.md) | 宣称完成或修复前必须运行验证命令，始终用证据支撑断言 |
 | [handoff](./skills/engineering/handoff/SKILL.md) | 将当前对话压缩成一份交接文档，让另一个 agent 可以继续这项工作 |
-| [teach](./skills/engineering/teach/SKILL.md) | 跨多个会话教用户一项新技能或概念，以当前目录作为有状态的教学工作区 |
+| [teach](./skills/engineering/teach/SKILL.md) | 跨多个会话教用户一项新技能或概念，以当前目录作为有状态的教学工作区，每节课配可翻页的模型图 |
 
 ## 基本工作流
 
