@@ -24,18 +24,18 @@ description: 用户提出一个需求并要求方案设计或开发时必须使�
 
 | 文件 | 内容 | 由谁产出 |
 | --- | --- | --- |
-| `CONTEXT.md`、`docs/adr/*` | 领域模型、术语、技术方案 | `/atelier` |
+| `TERMS.md`、`docs/adr/*` | 领域模型、术语、技术方案 | `/atelier` |
 | `docs/changes/<capability-path>/` | 为什么要做这个、什么在变 | 本流程（需求确认时起草） |
 | `spec.md` | 需求和场景 | `/to-spec` |
 | `plans.md` | 实现清单 | `/to-plans` |
 
-- 不要把变更文档散落到 `docs/spec/`、`docs/plans/` 等其他目录；跨变更的领域词汇与 ADR 仍归 `CONTEXT.md` 和 `docs/adr/` 管。
+- 不要把变更文档散落到 `docs/spec/`、`docs/plans/` 等其他目录；跨变更的领域词汇与 ADR 仍归 `TERMS.md` 和 `docs/adr/` 管。
 
 ## 流程
 
 ### 1. 设计
 
-- **`/atelier`** — 通过提问澄清需求，形成方案，产出文档：`CONTEXT.md`、`docs/adr/*`
+- **`/atelier`** — 通过提问澄清需求，形成方案，产出文档：`TERMS.md`、`docs/adr/*`
 
 执行下一步流程前必须先跟用户确认。
 

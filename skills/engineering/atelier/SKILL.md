@@ -29,7 +29,7 @@ description: 通过不间断的访谈式追问打磨计划或设计，过程中�
 
 # 领域建模（Domain Modeling）
 
-在设计过程中主动构建并打磨项目的领域模型。这是*主动*的纪律——挑战术语、发明边缘场景、在词汇表和决策成形的那一刻把它们写下来。（仅仅*阅读* `CONTEXT.md` 获取词汇不是本 skill——那是任何 skill 都该有的一行习惯。本 skill 用于你在改变模型的时候，而不只是消费它。）
+在设计过程中主动构建并打磨项目的领域模型。这是*主动*的纪律——挑战术语、发明边缘场景、在词汇表和决策成形的那一刻把它们写下来。（仅仅*阅读* `TERMS.md` 获取词汇不是本 skill——那是任何 skill 都该有的一行习惯。本 skill 用于你在改变模型的时候，而不只是消费它。）
 
 ## 文件结构
 
@@ -37,7 +37,7 @@ description: 通过不间断的访谈式追问打磨计划或设计，过程中�
 
 ```
 /
-├── CONTEXT.md
+├── TERMS.md
 ├── docs/
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
@@ -45,29 +45,29 @@ description: 通过不间断的访谈式追问打磨计划或设计，过程中�
 └── src/
 ```
 
-如果根目录存在 `CONTEXT-MAP.md`，说明该 repo 有多个 context。map 会指出每个 context 的位置：
+如果根目录存在 `TERMS-MAP.md`，说明该 repo 有多个 context。map 会指出每个 context 的位置：
 
 ```
 /
-├── CONTEXT-MAP.md
+├── TERMS-MAP.md
 ├── docs/
 │   └── adr/                          ← system-wide decisions
 ├── src/
 │   ├── ordering/
-│   │   ├── CONTEXT.md
+│   │   ├── TERMS.md
 │   │   └── docs/adr/                 ← context-specific decisions
 │   └── billing/
-│       ├── CONTEXT.md
+│       ├── TERMS.md
 │       └── docs/adr/
 ```
 
-惰性创建文件——只在有东西要写时才创建。如果 `CONTEXT.md` 不存在，在第一个术语敲定时创建它。如果 `docs/adr/` 不存在，在需要第一个 ADR 时创建它。
+惰性创建文件——只在有东西要写时才创建。如果 `TERMS.md` 不存在，在第一个术语敲定时创建它。如果 `docs/adr/` 不存在，在需要第一个 ADR 时创建它。
 
 ## 会话期间
 
 ### 对照词汇表发起挑战
 
-当用户使用的术语与 `CONTEXT.md` 中已有的语言冲突时，立刻指出。"你的词汇表把 'cancellation' 定义为 X，但你似乎指的是 Y——到底是哪个？"
+当用户使用的术语与 `TERMS.md` 中已有的语言冲突时，立刻指出。"你的词汇表把 'cancellation' 定义为 X，但你似乎指的是 Y——到底是哪个？"
 
 ### 磨利模糊语言
 
@@ -81,11 +81,11 @@ description: 通过不间断的访谈式追问打磨计划或设计，过程中�
 
 当用户陈述某物如何工作时，检查代码是否同意。如果发现矛盾，摆到台面上："你的代码会取消整个 Order，但你刚说部分取消是可能的——哪个是对的？"
 
-### 就地更新 CONTEXT.md
+### 就地更新 TERMS.md
 
-一个术语敲定时，当场更新 `CONTEXT.md`。不要攒批——随发生随记录。使用 [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md) 中的格式。
+一个术语敲定时，当场更新 `TERMS.md`。不要攒批——随发生随记录。使用 [TERMS-FORMAT.md](./TERMS-FORMAT.md) 中的格式。
 
-`CONTEXT.md` 应当完全不沾实现细节。不要把 `CONTEXT.md` 当作 spec、草稿纸或实现决策的仓库。它是词汇表，仅此而已。
+`TERMS.md` 应当完全不沾实现细节。不要把 `TERMS.md` 当作 spec、草稿纸或实现决策的仓库。它是词汇表，仅此而已。
 
 ### 克制地提议 ADR
 

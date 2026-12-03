@@ -27,7 +27,7 @@
 - Agent 3："为最常见的调用方优化——让默认情形平凡到不能再平凡。"
 - Agent 4（如适用）："围绕 ports & adapters 设计跨 seam 依赖。"
 
-简报中要同时包含 [SKILL.md](SKILL.md) 的词汇和 CONTEXT.md 的词汇，这样每个 sub-agent 的命名都与架构语言和项目的领域语言保持一致。
+简报中要同时包含 [SKILL.md](SKILL.md) 的词汇和 TERMS.md 的词汇，这样每个 sub-agent 的命名都与架构语言和项目的领域语言保持一致。
 
 每个 sub-agent 输出：
 

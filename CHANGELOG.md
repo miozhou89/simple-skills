@@ -1,5 +1,11 @@
 # simple-skills
 
+## 1.9.2
+
+### Patch Changes
+
+- rename CONTEXT.md to TERMS.md
+
 ## 1.9.1
 
 ### Patch Changes
