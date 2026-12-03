@@ -1,5 +1,15 @@
 # simple-skills
 
+## 1.9.0
+
+### Minor Changes
+
+- add knowledge-base skill：创建、校验、消费 Markdown + YAML frontmatter 知识库
+
+### Patch Changes
+
+- add knowlege-base skill
+
 ## 1.8.8
 
 ### Patch Changes
