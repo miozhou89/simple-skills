@@ -23,7 +23,7 @@ TDD 是 red → green 循环。本 skill 是让这个循环产出值得保留的
 
 问："公共接口是什么，我们应该测试哪些 seam？"
 
-当接口本身的形态尚存疑问时——模块应该多深、seam 应该在哪里、接口应该暴露什么——使用 `/codebase-design` skill 的词汇。它是 module、interface、depth、seam、adapter、leverage 和 locality 这些术语的共享来源，它是一份供查阅的参考，而不是一个要运行的会话。
+当接口本身的形态尚存疑问时——模块应该多深、seam 应该在哪里、接口应该暴露什么——查阅 `/codebase-architecture` skill 的词汇。它是 module、interface、depth、seam、adapter、leverage 和 locality 这些术语的共享来源；这里只把它当参考，不要触发它的架构改进流程。
 
 ## 反模式
 

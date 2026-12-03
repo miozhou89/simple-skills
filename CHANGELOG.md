@@ -1,5 +1,13 @@
 # simple-skills
 
+## 1.9.1
+
+### Patch Changes
+
+- add codebase-architecture, delete codebase-design and codebase-improve
+
+- merge codebase-design and codebase-improve into codebase-architecture
+
 ## 1.9.0
 
 ### Minor Changes

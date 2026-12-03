@@ -39,7 +39,7 @@ repo 名、日期，以及一个紧凑的图例：实线框 = module，虚线 = 
 
 ## 候选项卡片
 
-图表承担主要表达。文字要稀疏、平实，直截了当地使用（来自 `/codebase-design` skill 的）术语表词汇。
+图表承担主要表达。文字要稀疏、平实，直截了当地使用本 skill 术语表中的词汇。
 
 每个候选项是一个 `<article>`：
 
@@ -105,7 +105,7 @@ repo 名、日期，以及一个紧凑的图例：实线框 = module，虚线 = 
 
 ## 语气
 
-平实的语言，简洁——但架构名词和动词直接取自 `/codebase-design` skill。简洁不是漂移的借口。
+平实的语言，简洁——但架构名词和动词直接取自本 skill 的术语表。简洁不是漂移的借口。
 
 **严格使用：** module、interface、implementation、depth、deep、shallow、seam、adapter、leverage、locality。
 
@@ -120,4 +120,4 @@ repo 名、日期，以及一个紧凑的图例：实线框 = module，虚线 = 
 
 **收益条目**用术语表词汇点名收益：*"locality: bugs concentrate in one module"*、*"leverage: one interface, N call sites"*、*"interface shrinks; implementation absorbs the wrappers"*。不要写 *"easier to maintain"* 或 *"cleaner code"*——这些词不在术语表里，不配占用位置。
 
-不含糊其辞，不铺垫，不写 "it's worth noting that…"。如果一句话能改成条目，就改成条目。如果一个条目能删，就删掉。如果某个词不在 `/codebase-design` 术语表里，先从表里找一个，而不是发明新词。
+不含糊其辞，不铺垫，不写 "it's worth noting that…"。如果一句话能改成条目，就改成条目。如果一个条目能删，就删掉。如果某个词不在本 skill 术语表里，先从表里找一个，而不是发明新词。
