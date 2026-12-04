@@ -51,7 +51,7 @@ description: 用户提出一个需求并要求方案设计或开发时必须使�
 
 ### 4. 实施
 
-- **`/implement`** — 构建 spec 或票据描述的工作，内部驱动 `/tdd`，提交前跑 `/code-review`。
+- **`/implement`** — 实施 spec 或 plans 描述的工作。
 
 ### 5. 评审
 

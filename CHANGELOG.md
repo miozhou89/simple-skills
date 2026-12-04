@@ -1,5 +1,13 @@
 # simple-skills
 
+## 1.9.3
+
+### Patch Changes
+
+- 合并 image-to-code 和 tdd 到 implement
+
+- 将 image-to-code 与 tdd 并入 implement，作为 references/image-to-code.md 与 references/tdd.md 两份参考文档
+
 ## 1.9.2
 
 ### Patch Changes

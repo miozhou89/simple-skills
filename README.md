@@ -75,15 +75,13 @@ rm -rf ~/.claude/skills   # 若当初装了这份
 | [atelier](./skills/engineering/atelier/SKILL.md) | 盘问式会话，同时构建项目的领域模型，打磨术语并就地更新 `TERMS.md` 和 ADR（Architecture Decision Record，架构决策记录） |
 | [to-spec](./skills/engineering/to-spec/SKILL.md) | 把当前对话转化为一份 spec 文档，写入 `docs/changes/<capability-path>/spec.md` |
 | [to-plans](./skills/engineering/to-plans/SKILL.md) | 把规格或需求转化为多步骤实现计划，写入 `docs/changes/<capability-path>/plans.md` |
-| [implement](./skills/engineering/implement/SKILL.md) | 构建 spec 或一组票据描述的工作，在约定 seam 处驱动 `/tdd`，提交前以 `/code-review` 收尾 |
+| [implement](./skills/engineering/implement/SKILL.md) | 构建 spec 或一组票据描述的工作；内置测试驱动开发与图片设计稿转代码两份参考，提交前以 `/code-review` 收尾 |
 | [codebase-architecture](./skills/engineering/codebase-architecture/SKILL.md) | 深模块架构的共享词汇与改进流程：设计/评审模块接口，扫描代码库寻找深化机会并以 HTML 报告呈现，再对选中的机会进行盘问 |
 | [diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md) | 针对疑难 bug 和性能回退的纪律化诊断循环：变红反馈回路 → 最小化 → 假设 → 插桩 → 修复 → 回归测试 |
 | [prototype](./skills/engineering/prototype/SKILL.md) | 构建一次性原型来回答设计问题：用一个可分享的 HTML 文件承载状态/逻辑，或多个可切换的 UI 变体 |
 | [research](./skills/engineering/research/SKILL.md) | 对照高可信度 primary source 调查问题，把结果以带引用的 Markdown 文件存入 repo，以后台 agent 方式运行 |
 | [knowledge-base](./skills/engineering/knowledge-base/SKILL.md) | 创建、校验、消费 Markdown + YAML frontmatter 知识库：目录结构、来源/信任/过期、受证计算、索引与检索 |
-| [tdd](./skills/engineering/tdd/SKILL.md) | 采用 red-green-refactor 循环的测试驱动开发，一次构建一个垂直切片的功能或修复一个 bug |
 | [code-review](./skills/engineering/code-review/SKILL.md) | 对 diff 做双轴评审：**Standards**（编码规范 + Fowler 坏味道基线）与 **Spec**（是否忠实实现原始 issue/spec），以并行子 agent 运行 |
-| [image-to-code](./skills/engineering/image-to-code/SKILL.md) | 把设计稿截图转成生产级代码，自动检测框架、复用现有组件 |
 | [officedocs](./skills/engineering/officedocs/SKILL.md) | 处理 Microsoft Office 三件套：Word（.docx）、PowerPoint（.pptx）、Excel（.xlsx）——创建、读取、编辑、提取、转换与清理 |
 | [pdf](./skills/engineering/pdf/SKILL.md) | 处理 PDF 的一切操作：读取/提取、合并、拆分、旋转、水印、表单、加密解密、OCR |
 | [performance](./skills/engineering/performance/SKILL.md) | 性能分析与优化：成本估算 → 剖析定位 → 优化技术目录 → 微基准验证 |
