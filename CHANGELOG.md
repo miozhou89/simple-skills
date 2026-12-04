@@ -1,5 +1,15 @@
 # simple-skills
 
+## 1.9.4
+
+### Patch Changes
+
+- 将 taste-soft、taste-minimalist-ui、taste-brutalist-ui、taste-brandkit 合并为 taste-styles，按视觉方向路由到 references
+
+- 合并 taste skill
+
+- 将 taste-web、taste-flutter、taste-redesign 合并为 taste-ui，按 Web、Flutter、改版场景路由到 references
+
 ## 1.9.3
 
 ### Patch Changes

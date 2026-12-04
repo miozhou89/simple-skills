@@ -1,6 +1,6 @@
 ---
 name: taste-common
-description: 平台无关的"反低质"设计核心：简报推断、三大旋钮、设计工程指令、AI 破绽清单、改版协议、起飞前检查。不单独使用，必须配合平台 overlay（taste-skill = Web，taste-flutter = Flutter）中的技术栈映射、代码骨架与性能护栏。
+description: 平台无关的"反低质"设计核心：简报推断、三大旋钮、设计工程指令、AI 破绽清单、改版协议、起飞前检查。不单独使用，必须配合 taste-ui 的 Web / Flutter / 改版参考中的技术栈映射、代码骨架与性能护栏。
 ---
 
 # tasteskill common: 反低质设计核心（平台无关）
@@ -8,11 +8,12 @@ description: 平台无关的"反低质"设计核心：简报推断、三大旋�
 > 落地页、作品集和改版。不是仪表盘、不是数据表、不是多步骤产品界面。
 > 以下每条规则都是**情境化的**。没有任何一条会自动触发。先读简报，再只取用合适的那部分。
 
-**本文件不单独使用。** 它只含平台无关的设计判断。动手写代码前，必须先读所用平台的 overlay：
-- Web（React / Next.js / Tailwind）→ `../taste-skill/SKILL.md`
-- Flutter（Dart）→ `../taste-flutter/SKILL.md`
+**本文件不单独使用。** 它只含平台无关的设计判断。动手写代码前，必须先读 taste-ui 中对应场景的参考：
+- Web（React / Next.js / Tailwind）→ `../taste-ui/references/web.md`
+- Flutter（Dart）→ `../taste-ui/references/flutter.md`
+- 改版现有项目 → `../taste-ui/references/redesign.md`
 
-overlay 提供：设计系统映射表、技术栈与架构约定、动画代码骨架、性能护栏的具体机制、dark mode token 策略、平台专属起飞前检查项与附录。本文中标注「见平台 overlay」处即为对接点。
+参考提供：设计系统映射表、技术栈与架构约定、动画代码骨架、性能护栏的具体机制、dark mode token 策略、平台专属起飞前检查项与附录。本文中标注「见平台 overlay」处即为对接点。
 
 ---
 
@@ -577,7 +578,7 @@ LLM 默认只输出"静态成功态"。总是实现完整循环：
 * **要保留的模式**——标志性交互、可辨识的 hero、文案语气。
 * **要淘汰的模式**——AI 低质破绽、坏 layout、死链、泛化图库图片、性能陷阱。
 * **现有站点的旋钮读数**——推断当前的 `DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`。那是你的起点，而不是基线。
-* **SEO 基线**（Web 改版）——当前排名页面、meta 标题、结构化数据、OG card。**SEO 迁移是改版的第一大风险。**（Flutter 应用改版的对应物是应用商店素材与深链，见 taste-flutter overlay。）
+* **SEO 基线**（Web 改版）——当前排名页面、meta 标题、结构化数据、OG card。**SEO 迁移是改版的第一大风险。**（Flutter 应用改版的对应物是应用商店素材与深链，见 taste-ui 的 Flutter 参考。）
 
 ### 11.C 保留规则
 * **除非被要求，不要更改信息架构。** 为 SEO 和肌肉记忆保持页面 slug、锚点 ID、主导航标签稳定。
@@ -617,10 +618,10 @@ LLM 默认只输出"静态成功态"。总是实现完整循环：
 **状态：** schema 在此定义。区块将迭代添加。未遵循此 schema，不要擅自新造区块。
 
 ### 12.A 文件位置
-区块存放在**所用平台 overlay 的 skill 目录**下（Web：`taste-skill/blocks/`；Flutter：`taste-flutter/blocks/`）：
+区块存放在 `taste-ui/blocks/` 下（平台差异由区块 frontmatter 的 `stack` 字段标注）：
 
 ```
-<platform-skill>/blocks/
+taste-ui/blocks/
   hero/
     asymmetric-split.md
     editorial-manifesto.md
@@ -681,7 +682,7 @@ stack: ["react", "next", "tailwind", "motion"]
 * 数据表（使用平台专用的表格实现）。
 * 多步骤表单 / 向导（使用表单专用模式；本技能不会让它们更好）。
 * 代码编辑器（使用 Monaco / CodeMirror 及其官方皮肤）。
-* 原生移动端（直接用 Apple HIG / Material；Flutter 的适用边界见 taste-flutter overlay）。
+* 原生移动端（直接用 Apple HIG / Material；Flutter 的适用边界见 taste-ui 的 Flutter 参考）。
 * 实时协作 UI（在线状态、光标、OT 感知——不同的问题类别）。
 
 如果简报属于上述之一，**要明确说明**，指出正确的工具，并只把本技能的营销页 / 关于页 / 落地页部分应用到适用的界面。

@@ -1,11 +1,6 @@
----
-name: taste-web
-description: taste-skill 的 Web 平台 overlay（React / Next.js / Tailwind / Motion / GSAP）。提供设计系统 npm 映射、架构约定、动画代码骨架、性能护栏、dark mode token 策略与 Web 专属起飞前检查。必须先读 ../taste-common/SKILL.md。
----
+# taste-ui Web 参考（React / Next.js）
 
-# tasteskill Web overlay（React / Next.js）
-
-> **必须先读 `../taste-common/SKILL.md`。** 本文件只含 Web 平台差异：设计系统映射、技术栈约定、动画骨架、性能机制、token 策略、Web 专属检查项与附录。设计判断（简报推断、旋钮、§4 设计工程指令、破绽清单、改版协议、起飞前检查的平台无关部分）全部在 common 中。
+> **必须先读 `../../taste-common/SKILL.md`。** 本文件只含 Web 平台差异：设计系统映射、技术栈约定、动画骨架、性能机制、token 策略、Web 专属检查项与附录。设计判断（简报推断、旋钮、§4 设计工程指令、破绽清单、改版协议、起飞前检查的平台无关部分）全部在 common 中。
 
 **编号与 common 对齐。** 本文件使用与 common 相同的节号；缺失的节号（0、1、4、7、10-13）说明该节内容平台无关，在 common 中。common 中标注「见平台 overlay」处的对接关系：
 

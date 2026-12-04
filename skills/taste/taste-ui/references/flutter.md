@@ -1,11 +1,6 @@
----
-name: taste-flutter
-description: taste-skill 的 Flutter 平台 overlay（Dart）。提供 Material/Cupertino 设计系统映射、pubspec 架构约定、sliver 动画骨架、帧预算护栏、ThemeData dark mode token 策略与 Flutter 专属起飞前检查。必须先读 ../taste-common/SKILL.md。
----
+# taste-ui Flutter 参考（Dart）
 
-# tasteskill Flutter overlay（Dart）
-
-> **必须先读 `../taste-common/SKILL.md`。** 本文件只含 Flutter 平台差异：设计系统映射、技术栈约定、动画骨架、性能机制、token 策略、Flutter 专属检查项与附录。设计判断（简报推断、旋钮、§4 设计工程指令、破绽清单、改版协议、起飞前检查的平台无关部分）全部在 common 中。
+> **必须先读 `../../taste-common/SKILL.md`。** 本文件只含 Flutter 平台差异：设计系统映射、技术栈约定、动画骨架、性能机制、token 策略、Flutter 专属检查项与附录。设计判断（简报推断、旋钮、§4 设计工程指令、破绽清单、改版协议、起飞前检查的平台无关部分）全部在 common 中。
 
 **编号与 common 对齐。** 本文件使用与 common 相同的节号；缺失的节号（0、1、4、7、10 词汇表、11-13）说明该节内容平台无关，在 common 中。common 中标注「见平台 overlay」处的对接关系：
 

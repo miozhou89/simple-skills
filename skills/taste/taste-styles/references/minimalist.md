@@ -1,9 +1,4 @@
----
-name: taste-minimalist-ui
-description: 干净的编辑式界面。暖色单色色板、排版对比度、扁平 bento grid、柔和粉彩。无 gradient、无重 shadow。
----
-
-# 协议：高级实用极简主义 UI 架构师
+# 风格参考：高级极简主义 UI
 
 ## 1. 绝对负面约束（禁止元素）
 AI 必须严格避免以下通用的 Web 开发默认做法：
