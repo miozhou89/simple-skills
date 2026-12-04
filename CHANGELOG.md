@@ -1,5 +1,11 @@
 # simple-skills
 
+## 1.9.5
+
+### Patch Changes
+
+- 完善 research skill
+
 ## 1.9.4
 
 ### Patch Changes
