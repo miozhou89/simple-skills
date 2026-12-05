@@ -1,5 +1,11 @@
 # simple-skills
 
+## 1.9.7
+
+### Patch Changes
+
+- update to-spec
+
 ## 1.9.6
 
 ### Patch Changes

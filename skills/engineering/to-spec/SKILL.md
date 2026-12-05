@@ -7,6 +7,7 @@ description: 把当前对话转化为一份 spec 并发布到当前变更目录 
 
 spec 文档存放位置：当前变更目录下的 `docs/changes/<capability-path>/spec.md`。若处于 ship 流程中，沿用其已创建的变更目录；否则根据对话上下文为本次变更命名 `<capability-path>`（如 `add-dark-mode`）并创建目录。
 
+`<capability-path>` 使用顺序编号：`0001-<capability-name>`、`0002-<capability-name>`，依此类推。
 
 ## 流程
 
