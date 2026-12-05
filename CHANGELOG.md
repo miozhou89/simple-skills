@@ -1,5 +1,11 @@
 # simple-skills
 
+## 1.9.6
+
+### Patch Changes
+
+- skill-translator update
+
 ## 1.9.5
 
 ### Patch Changes
