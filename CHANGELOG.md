@@ -1,5 +1,11 @@
 # simple-skills
 
+## 1.9.8
+
+### Patch Changes
+
+- update research; delete ship skill，update atelier,to-plans,to-spec,research
+
 ## 1.9.7
 
 ### Patch Changes
