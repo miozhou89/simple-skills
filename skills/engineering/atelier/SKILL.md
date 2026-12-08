@@ -1,6 +1,6 @@
 ---
 name: atelier
-description: 通过不间断的访谈式追问打磨计划或设计，过程中同步产出文档（ADR 与术语表）。当用户想要压力测试自己的思考，或提出一个需求想法时触发。
+description: 通过不间断的访谈式追问打磨计划或设计，过程中同步产出文档（ADR 与术语表）。当用户想要压力测试自己的思考，或提出一个需求、新功能、方案设计、实现请求，或说"我要做个功能/帮我开发/设计一下"时触发。
 ---
 
 # 需求澄清访谈
@@ -100,3 +100,61 @@ description: 通过不间断的访谈式追问打磨计划或设计，过程中�
 ## 编写 spec 文档
 
 完成领域建模后，使用 `/to-spec` skill 编写 spec 文档。
+
+## 附： 完整开发流程参考
+
+### 流程总览
+
+```
+设计 → 规格 → 计划 → 实施 → 评审 → 验证
+```
+
+“需求澄清访谈”通常作为开发流程的第一个环节，作为需求开发流程的编排器，后续需要引导用户按阶段推进——设计 → 规格 → 计划 → 实施 → 评审 → 验证，并在每一阶段路由到对应 skill。
+
+以下是每阶段需要调用的对应 skill 参考：
+
+#### 1. 设计
+
+- (当前skill，勿递归调用)通过提问澄清需求，形成方案，产出文档：`TERMS.md`、`docs/adr/*`
+
+执行下一步流程前必须先跟用户确认。
+
+#### 2. 规格
+
+- **`/to-spec`** — 把当前对话转化为一份 spec 文档，写入 `docs/changes/<capability-path>/spec.md`。不做访谈，只综合已讨论内容。
+
+执行下一步流程前必须先跟用户确认。
+
+#### 3. 计划
+
+- **`/to-plans`** - 把 spec 拆成可执行的实现步骤，写入 `docs/changes/<capability-path>/plans.md`。
+
+#### 4. 实施
+
+- **`/implement`** — 实施 spec 或 plans 描述的工作，并在实现过程中更新进度。
+
+#### 5. 评审
+
+- **`/code-review`** — 对 diff 做双轴评审：Standards + Spec。以并行子 agent 运行。
+
+#### 6. 验证
+
+宣称成功之前，使用 `/verification-before-completion` 技能。
+
+
+### 相关文档目录
+
+每个需求变更的所有产出文档集中存放在 `docs/changes/<capability-path>/`：
+
+- 开始一个新变更时，根据对话上下文为它命名 `<capability-path>`（如 `add-dark-mode`），创建目录 `docs/changes/<capability-path>/`。
+- 起草 `docs/changes/<capability-path>/spec.md`（为什么要做这个、什么在变）放入该目录，与用户确认后作为本次变更的入口文档。
+- 同一会话中后续各阶段 skill 的输出文档都写入同一目录：
+
+| 文件 | 内容 | 由谁产出 |
+| --- | --- | --- |
+| `TERMS.md`、`docs/adr/*` | 领域模型、术语、技术方案 | `/atelier` |
+| `docs/changes/<capability-path>/` | 为什么要做这个、什么在变 | 本流程（需求确认时起草） |
+| `spec.md` | 需求和场景 | `/to-spec` |
+| `plans.md` | 实现清单 | `/to-plans` |
+
+- 不要把变更文档散落到 `docs/spec/`、`docs/plans/` 等其他目录；跨变更的领域词汇与 ADR 仍归 `TERMS.md` 和 `docs/adr/` 管。
