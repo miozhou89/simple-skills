@@ -57,6 +57,8 @@ repo 中任何记录「代码应该怎么写」的文档，如 `CODING_STANDARDS
 
 ### 4. 并行启动两个 sub-agent
 
+**两个轴评审 sub-agent 的共同约束**：只执行当前轴的评审，**不得再次调用 `code-review` skill**，避免递归分派。
+
 **Standards sub-agent 的 prompt** — 包含：
 
 - 完整的 diff 命令和提交列表。
