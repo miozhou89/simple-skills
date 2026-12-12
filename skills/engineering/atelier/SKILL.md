@@ -121,13 +121,13 @@ description: 通过不间断的访谈式追问打磨计划或设计，过程中�
 
 #### 2. 规格
 
-- **`/to-spec`** — 把当前对话转化为一份 spec 文档，写入 `docs/changes/<capability-path>/spec.md`。不做访谈，只综合已讨论内容。
+- **`/to-spec`** — 把当前对话转化为一份 spec 文档。
 
 执行下一步流程前必须先跟用户确认。
 
 #### 3. 计划
 
-- **`/to-plans`** - 把 spec 拆成可执行的实现步骤，写入 `docs/changes/<capability-path>/plans.md`。
+- **`/to-plans`** - 把 spec 拆成可执行的实现步骤。
 
 #### 4. 实施
 
@@ -146,7 +146,7 @@ description: 通过不间断的访谈式追问打磨计划或设计，过程中�
 
 每个需求变更的所有产出文档集中存放在 `docs/changes/<capability-path>/`：
 
-- 开始一个新变更时，根据对话上下文为它命名 `<capability-path>`（如 `add-dark-mode`），创建目录 `docs/changes/<capability-path>/`。
+- 开始一个新变更时，根据对话上下文为它命名 `<capability-path>`，创建目录 `docs/changes/<capability-path>/`。
 - 起草 `docs/changes/<capability-path>/spec.md`（为什么要做这个、什么在变）放入该目录，与用户确认后作为本次变更的入口文档。
 - 同一会话中后续各阶段 skill 的输出文档都写入同一目录：
 

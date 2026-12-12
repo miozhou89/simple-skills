@@ -1,7 +1,6 @@
 ---
 name: teach
 description: 在此工作区内教用户一项新技能或概念，每节课用图把模型画出来。
-disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 ---
 

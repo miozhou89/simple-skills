@@ -5,9 +5,9 @@ description: 把当前对话转化为一份 spec 并发布到当前变更目录 
 
 本 skill 接收当前对话上下文和代码库理解，产出一份 spec。不要访谈用户——只综合你已经知道的内容。
 
-spec 文档存放位置：当前变更目录下的 `docs/changes/<capability-path>/spec.md`。沿用当前流程中已创建的变更目录；否则根据对话上下文为本次变更命名 `<capability-path>`（如 `add-dark-mode`）并创建目录。
+spec 文档存放位置：当前变更目录下的 `docs/changes/<capability-path>/spec.md`。沿用当前流程中已创建的变更目录；否则根据对话上下文为本次变更命名 `<capability-path>`并创建目录。
 
-`<capability-path>` 使用顺序编号：`0001-<capability-name>`、`0002-<capability-name>`，依此类推。
+`<capability-path>` 使用顺序编号：`0001-<capability-name>`、`0002-<capability-name>`，依此类推。（如 `0001-add-dark-mode`）。
 
 ## 流程
 
