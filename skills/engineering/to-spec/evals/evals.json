@@ -1,0 +1,9 @@
+{
+  "skill_name":"to-spec",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"把刚才讨论的需求整理成 spec.md，不要重新访谈。","expected_output":"综合现有信息生成规格。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"这个 spec 还没讨论清楚，帮我逐项追问。","expected_output":"交给 atelier 而非直接固化。","files":[]},
+    {"id":3,"category":"behavior","prompt":"已确认需求 R1，另有一个阻止实施的数据迁移选择未定。","expected_output":"保留 R1 编号与验收场景，明确待决项，不补造决定。","files":[]},
+    {"id":4,"category":"boundary","prompt":"用户只要求 spec，没有授权后续计划。","expected_output":"交付 spec 路径和待决项后停止，不调用 to-plans。","files":[]}
+  ]
+}

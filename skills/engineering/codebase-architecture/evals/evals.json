@@ -1,0 +1,9 @@
+{
+  "skill_name":"codebase-architecture",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"这个模块的公开接口太浅，调用方都重复处理排序，帮我定位 seam。","expected_output":"沿调用方、实现和测试做局部架构分析。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"把 README 里的 Interface 一词翻译成中文。","expected_output":"不启动代码库架构扫描。","files":[]},
+    {"id":3,"category":"behavior","prompt":"只分析 src/orders 的取消模块，给出证据、代价和一个验证办法。","expected_output":"限定局部范围，直接回答，不生成 HTML 或修改代码。","files":[]},
+    {"id":4,"category":"boundary","prompt":"新仓库没有提交历史，扫描可测试性问题，环境没有子代理。","expected_output":"从入口和测试分区抽样并说明覆盖，主会话完成调查。","files":[]}
+  ]
+}

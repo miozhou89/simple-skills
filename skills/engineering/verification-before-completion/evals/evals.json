@@ -1,0 +1,9 @@
+{
+  "skill_name":"verification-before-completion",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"准备宣称 bug 已修复并提交，请核对验证证据。","expected_output":"按原始症状和当前变更验证完成声明。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"解释一下单元测试和集成测试的差异。","expected_output":"不启动交付验证流程。","files":[]},
+    {"id":3,"category":"behavior","prompt":"聚焦测试通过后又改了相关实现。","expected_output":"重跑受影响检查，核对最终差异，不沿用旧结果。","files":[]},
+    {"id":4,"category":"boundary","prompt":"测试命令退出 0 但发现 0 个用例，另一个检查仍在后台运行。","expected_output":"不宣称通过，报告零用例和未完成后台检查。","files":[]}
+  ]
+}

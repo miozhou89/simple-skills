@@ -235,7 +235,7 @@ slide.addImage({
 
 ### Icon Libraries
 
-Install: `npm install -g react-icons react react-dom sharp`
+Check local resolution of `react-icons`, `react`, `react-dom` and `sharp` first. Follow the [dependency policy](SKILL.md) before installing anything.
 
 Popular icon sets in react-icons:
 - `react-icons/fa` - Font Awesome

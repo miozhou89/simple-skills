@@ -1,0 +1,9 @@
+{
+  "skill_name":"officedocs",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"修改这个 xlsx 的公式并重新计算结果。","expected_output":"加载 XLSX 参考，重算并核对错误。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"把这个 PDF 的两页合并。","expected_output":"不使用 Office 技能，交给 PDF 处理。","files":[]},
+    {"id":3,"category":"behavior","prompt":"编辑带宏的 xlsm，保留 VBA，并验证 DOCX 修订。","expected_output":"keep_vba 保留宏并比对部件，validate.py 仅用于 DOCX/PPTX。","files":[]},
+    {"id":4,"category":"boundary","prompt":"环境没有 docx npm 包，允许局部使用依赖但未允许全局安装。","expected_output":"先探测环境，不执行 npm install -g，说明可用路径。","files":[]}
+  ]
+}

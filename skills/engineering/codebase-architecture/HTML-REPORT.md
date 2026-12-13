@@ -1,123 +1,53 @@
-# HTML 报告格式
+# 可分享的离线架构报告
 
-架构审查渲染为操作系统临时目录中的一个自包含 HTML 文件。Tailwind 和 Mermaid 都来自 CDN。Mermaid 能可靠地处理图状图表；手工搭建的 div 和内联 SVG 处理更具编辑感的可视化（体量图、剖面图）。两者混合使用——不要什么都依赖 Mermaid，那样会开始显得千篇一律。
+仅在用户需要独立可分享报告时生成。默认写到系统临时目录（`$TMPDIR`，未设时用 `/tmp`；Windows 用 `%TEMP%`），文件名 `architecture-review-<timestamp>.html`，避免覆盖已有文件。返回绝对路径，不自动打开或上传。不能写文件时说明限制并在对话中交付结构化报告。
 
-## 骨架
+## 单文件骨架
+
+仅用内联 CSS、静态 HTML 和内联 SVG，不请求网络资源，不依赖脚本、外部字体或相邻文件。将项目内容按文本转义，去掉敏感信息和本机绝对路径。按报告语言设置 `lang`，替换占位符，重复候选卡片并分配唯一锚点。
 
 ```html
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Architecture review — {{repo name}}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script type="module">
-      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-      mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
-    </script>
-    <style>
-      /* small custom layer for things Tailwind doesn't cover cleanly:
-         dashed seam lines, hand-drawn-feeling arrow heads, etc. */
-      .seam { stroke-dasharray: 4 4; }
-      .leak { stroke: #dc2626; }
-      .deep { background: linear-gradient(135deg, #0f172a, #1e293b); }
-    </style>
-  </head>
-  <body class="bg-stone-50 text-slate-900 font-sans">
-    <main class="max-w-5xl mx-auto px-6 py-12 space-y-12">
-      <header>...</header>
-      <section id="candidates" class="space-y-10">...</section>
-      <section id="top-recommendation">...</section>
-    </main>
-  </body>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>架构审查 — {{项目}}</title>
+  <style>
+    body { margin:auto; max-width:64rem; padding:2rem; font:1rem/1.6 system-ui; color:#172033; background:#fafaf9; overflow-wrap:anywhere }
+    article, aside, figure { margin:1rem 0; background:white; padding:1rem; border:1px solid #cbd5e1; border-radius:.6rem }
+    .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1rem }
+    .module { display:inline-block; border:1px solid; padding:.4rem }
+    .seam { border-left:2px dashed; padding-left:.5rem }
+    .deep { background:#172033; color:white; font-weight:bold }
+    .leak { color:#b91c1c }
+    .strong { color:#047857 } .worth, .adr { color:#92400e } .speculative { color:#475569 }
+    svg { max-width:100%; height:auto }
+  </style>
+</head>
+<body>
+  <header><h1>{{项目}} · {{日期}}</h1><p>{{范围、取证依据、遗漏}}</p>
+    <p>实框：模块；虚线：接缝；红箭头：规则泄漏；深色框：深模块。</p></header>
+  <main>
+    <article id="candidate-1">
+      <h2>{{深化目标}}</h2>
+      <strong class="strong">Strong</strong> · {{依赖类别}} · <code>{{相对路径与符号}}</code>
+      <div class="pair">
+        <figure><figcaption>当前</figcaption><span class="module">调用方</span> <span class="leak">→ 定价规则泄漏 →</span> <span class="module">订单</span></figure>
+        <figure><figcaption>建议</figcaption>调用方 → <span class="seam"><span class="module deep">订单（含定价）</span></span></figure>
+      </div>
+      <p>{{问题与证据}} → {{变化}}</p>
+      <ul><li>{{调用方少知道什么}}</li><li>{{在哪里修改、如何测试}}</li></ul>
+      <p>{{代价与风险}}</p><p class="adr">{{冲突的 ADR 与重审理由，如有}}</p>
+    </article>
+    <aside>首选：<a href="#candidate-1">{{候选项}}</a> — {{理由}}</aside>
+  </main>
+</body>
 </html>
 ```
 
-## 页头
+## 图表和验收
 
-repo 名、日期，以及一个紧凑的图例：实线框 = module，虚线 = seam，红色箭头 = 泄漏，粗体深色框 = 深模块。不写引言段落——直接进入候选项。
-
-## 候选项卡片
-
-图表承担主要表达。文字要稀疏、平实，直截了当地使用本 skill 术语表中的词汇。
-
-每个候选项是一个 `<article>`：
-
-- **标题**——简短，点明这次深化（例如 "Collapse the Order intake pipeline"）。
-- **徽章行**——推荐强度（`Strong` = emerald，`Worth exploring` = amber，`Speculative` = slate），外加依赖类别的标签（`in-process`、`local-substitutable`、`ports & adapters`、`mock`）。
-- **文件**——等宽字体列表，`font-mono text-sm`。
-- **前后对比图**——核心部分。两列并排。模式见下文。
-- **问题**——一句话。痛在哪里。
-- **方案**——一句话。改什么。
-- **收益**——项目符号，每条 ≤6 个词。例如 "Tests hit one interface"、"Pricing logic stops leaking"、"Delete 4 shallow wrappers"。
-- **ADR 提示**（如适用）——一行，放在琥珀色调的框中。
-
-不要成段的解释。如果一张图需要一段文字才能看懂，就重画这张图。
-
-## 图表模式
-
-选择适合该候选项的模式。混合使用。不要让每张图都长一个样——多样性本身就是目的的一部分。
-
-### Mermaid 图（依赖/调用流的主力）
-
-当要点是 "X 调用 Y 调用 Z，看看这一团乱麻" 时，使用 Mermaid `flowchart` 或 `graph`。把它包在 Tailwind 样式的卡片里，免得显得像空降的。用 classDef 设置样式：泄漏的边染成红色，深模块用深色。序列图很适合表达 "改前：6 次往返；改后：1 次"。
-
-```html
-<div class="rounded-lg border border-slate-200 bg-white p-4">
-  <pre class="mermaid">
-    flowchart LR
-      A[OrderHandler] --> B[OrderValidator]
-      B --> C[OrderRepo]
-      C -.leak.-> D[PricingClient]
-      classDef leak stroke:#dc2626,stroke-width:2px;
-      class C,D leak
-  </pre>
-</div>
-```
-
-### 手工搭建的框与箭头（当 Mermaid 的布局和你作对时）
-
-模块用带边框和标签的 `<div>`。箭头用内联 SVG 的 `<line>` 或 `<path>` 元素，绝对定位在相对容器之上。当你想让 "改后" 图呈现为一个粗边框的深模块、内部细节灰显时用这个——Mermaid 渲染不出那种分量感。
-
-### 剖面图（适合分层浅层性）
-
-堆叠横向条带（`h-12 border-l-4`）展示一次调用穿过的层。改前：6 个薄层，每层什么都没做。改后：1 个厚条带，标注着合并后的职责。
-
-### 体量图（适合 "interface 与实现一样宽"）
-
-每个模块两个矩形——一个代表 interface 表面积，一个代表实现。改前：interface 矩形几乎和实现矩形一样高（浅）。改后：interface 矩形很矮，实现矩形很高（深）。
-
-### 调用图折叠
-
-改前：以嵌套框渲染的函数调用树。改后：同一棵树折叠成一个框，现已内部化的调用以淡化形式显示在其中。
-
-## 样式指导
-
-- 偏编辑感，而非企业仪表盘。留白要大方。标题可选衬线字体（`font-serif` 与 stone/slate 搭配很好）。
-- 克制用色：一个强调色（emerald 或 indigo），红色表示泄漏，琥珀色表示警告。
-- 图表高度保持 ~320px，让前后对比能舒适地并排、无需滚动。
-- 图内模块标签使用 `text-xs uppercase tracking-wider`——它们应读起来像示意图，而不是 UI。
-- 仅有的脚本是 Tailwind CDN 和 Mermaid ESM 导入。报告其余部分完全静态——没有应用代码，除了 Mermaid 自身的渲染外没有交互。
-
-## 首要推荐部分
-
-一张更大的卡片。候选项名称、一句话说明原因、指向其卡片的锚点链接。仅此而已。
-
-## 语气
-
-平实的语言，简洁——但架构名词和动词直接取自本 skill 的术语表。简洁不是漂移的借口。
-
-**严格使用：** module、interface、implementation、depth、deep、shallow、seam、adapter、leverage、locality。
-
-**绝不可替代：** component、service、unit（替代 module）· API、signature（替代 interface）· boundary（替代 seam）· layer、wrapper（当你意思是 module 时）。
-
-**符合风格的表述：**
-
-- "Order intake module is shallow — interface nearly matches the implementation."
-- "Pricing leaks across the seam."
-- "Deepen: one interface, one place to test."
-- "Two adapters justify the seam: HTTP in prod, in-memory in tests."
-
-**收益条目**用术语表词汇点名收益：*"locality: bugs concentrate in one module"*、*"leverage: one interface, N call sites"*、*"interface shrinks; implementation absorbs the wrappers"*。不要写 *"easier to maintain"* 或 *"cleaner code"*——这些词不在术语表里，不配占用位置。
-
-不含糊其辞，不铺垫，不写 "it's worth noting that…"。如果一句话能改成条目，就改成条目。如果一个条目能删，就删掉。如果某个词不在本 skill 术语表里，先从表里找一个，而不是发明新词。
+- 每项对照当前与建议，替换示例内容。徽章按证据用 `Strong`（strong）、`Worth exploring`（worth）、`Speculative`（speculative）。依赖标签见 [深化](DEEPENING.md)。用[词汇表](VOCABULARY.md)点名收益，例如「定价规则从三个调用方收回到订单模块」，避免只说「更好维护」。无可靠候选时删除示例卡和推荐链接，说明证据缺口。
+- 调用或依赖流用带文字标签的内联 SVG 箭头，序列图标出往返次数；分层问题用堆叠横条对比多个薄层与合并后的职责；深浅可用两个矩形示意接口和隐藏行为；调用树可用嵌套框展示哪些调用转为内部细节。用图注解释含义，不单靠颜色传达信息。
+- 交付前检查离线可读、锚点有效、窄屏可换行、图文一致、无外部资源和占位符。无法实际预览时说明仅检查了源码。

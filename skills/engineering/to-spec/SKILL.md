@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: 把当前对话转化为一份 spec 并发布到当前变更目录 docs/changes/<capability-path>/spec.md——不做访谈，只综合你们已经讨论过的内容。
+description: 当用户要求将已讨论的需求整理为规格说明时，在当前变更目录生成 spec.md。仅综合现有信息，不重新访谈。
 ---
 
 本 skill 接收当前对话上下文和代码库理解，产出一份 spec。不要访谈用户——只综合你已经知道的内容。
@@ -13,9 +13,7 @@ spec 文档存放位置：当前变更目录下的 `docs/changes/<capability-pat
 
 1. 探索仓库以了解代码库当前状态（如果还没有的话）。在整份 spec 中使用项目领域词汇表的词汇，并尊重你所触及区域的任何 ADR。
 
-2. 勾画出你将在哪些 seam 处测试该功能。应优先使用现有 seam 而不是新建。使用尽可能高的 seam。如果需要新 seam，在你能达到的最高点提议它们。整个代码库中 seam 越少越好——理想数量是一个。
-
-与用户确认这些 seam 符合他们的预期。
+2. 记录能观察验收行为的公开边界（seam）、输入与预期结果。优先沿用已有边界，具体测试文件与函数签名留给计划。未经确认的选择标为待决，不发起新访谈。
 
 3. 使用下面的模板编写 spec。
 
@@ -31,7 +29,7 @@ spec 文档存放位置：当前变更目录下的 `docs/changes/<capability-pat
 
 ## User Stories
 
-一个很长的、编号的用户故事列表。每个用户故事应采用如下格式：
+每条已确认需求沿用稳定编号（如 R1），附可观察的验收场景。用户故事可采用以下格式。
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
@@ -39,7 +37,7 @@ spec 文档存放位置：当前变更目录下的 `docs/changes/<capability-pat
 1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
 
-这个用户故事列表应该极其详尽，覆盖该功能的所有方面。
+只覆盖已讨论的范围，不补造故事。
 
 ## Implementation Decisions
 
@@ -71,9 +69,9 @@ spec 文档存放位置：当前变更目录下的 `docs/changes/<capability-pat
 
 ## Further Notes
 
-关于该功能的任何其他说明。
+分别列出假设、待决事项及其影响。标明阻止实施的问题，不把缺失信息当成已批准决策。
 
 </spec-template>
 
 
-完成 spec 编写后，使用 `/to-plans` skill 把 spec 拆成可执行的实现步骤。
+交付规格路径和待决项后停止。由用户或已授权的流程编排决定是否进入 `/to-plans`。

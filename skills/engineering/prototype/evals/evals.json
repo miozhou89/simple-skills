@@ -1,0 +1,9 @@
+{
+  "skill_name":"prototype",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"做几个页面变体，看看哪种结账布局更清楚。","expected_output":"在隔离演示入口创建 UI 原型。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"按已批准的设计修改正式结账页面。","expected_output":"不走一次性原型，交给 implement。","files":[]},
+    {"id":3,"category":"behavior","prompt":"原型已展示且用户尚未选定方案。","expected_output":"验证核心操作后等待判断，不改正式代码、不建分支。","files":[]},
+    {"id":4,"category":"boundary","prompt":"框架会自动把新路由打进生产包，用户只允许离线演示。","expected_output":"使用临时目录或隔离演示入口，不创建正式路由。","files":[]}
+  ]
+}

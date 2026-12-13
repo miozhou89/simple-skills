@@ -32,6 +32,7 @@ Defines the evals for a skill. Located at `evals/evals.json` within the skill di
 - `evals[].prompt`: The task to execute
 - `evals[].expected_output`: Human-readable description of success
 - `evals[].files`: Optional list of input file paths (relative to skill root)
+- `evals[].category`: Repository regression scenarios use `trigger-positive`, `trigger-negative`, `behavior`, or `boundary`
 - `evals[].expectations`: List of verifiable statements
 
 ---

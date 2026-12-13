@@ -1,0 +1,9 @@
+{
+  "skill_name":"diagram-html",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"把申请、审核、付款这个流程画成可缩放的 HTML 图。","expected_output":"用 workflow GRAPH 和本地渲染器生成离线 HTML。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"画一张销售额随月份变化的柱状图。","expected_output":"不使用本技能，因为属于数值图表。","files":[]},
+    {"id":3,"category":"behavior","prompt":"生成两个参与者的登录时序图并检查浏览器效果。","expected_output":"写 JSON，运行 render.mjs，报告节点边数和实际浏览器检查。","files":[]},
+    {"id":4,"category":"boundary","prompt":"时序图一条消息引用了未声明参与者，另一个节点用了自造 kind。","expected_output":"渲染失败并定位字段，不自动补参与者或静默变灰。","files":[]}
+  ]
+}

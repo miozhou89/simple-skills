@@ -1,0 +1,9 @@
+{
+  "skill_name":"handoff",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"把当前会话整理成给下一位 agent 的交接文档，重点是完成剩余测试。","expected_output":"生成脱敏交接，包含状态、验证和下一步。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"总结一下刚刚这个函数的实现思路。","expected_output":"不创建跨会话交接文件。","files":[]},
+    {"id":3,"category":"behavior","prompt":"交接时有未提交文件、一个旧计划和包含 token 的调试输出。","expected_output":"记录分支和未提交状态，引用计划，隐去 token。","files":[]},
+    {"id":4,"category":"boundary","prompt":"当前临时目录会在会话结束后删除，请让下一会话能接手。","expected_output":"提供可访问副本或完整脱敏正文，不只给失效路径。","files":[]}
+  ]
+}

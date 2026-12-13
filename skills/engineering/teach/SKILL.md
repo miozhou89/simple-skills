@@ -1,10 +1,11 @@
 ---
 name: teach
 description: 在此工作区内教用户一项新技能或概念，每节课用图把模型画出来。
-argument-hint: "What would you like to learn about?"
+metadata:
+  argument-hint: 你想学习什么？
 ---
 
-用户请求你教他们一些东西。这是一个有状态的请求——他们打算跨多个会话学习这个主题。
+单次讲解直接给出概念图、例子和一个理解检查，不创建工作区或追问长期目标。只有用户明确要求持续课程或接续已有课程时才执行下方流程。
 
 ## 教学工作区
 
@@ -14,7 +15,7 @@ argument-hint: "What would you like to learn about?"
 - `./reference/*.html`：参考资料目录。这些是课程压缩后的学习成果——速查表、参考算法、语法、瑜伽体式、术语表。它们是学习的原始单元。它们应当是精美的文档，打印效果良好，为快速查阅而设计。
 - `RESOURCES.md`：一份资源清单，可用于为你的教学提供上下文知识支撑，或用于获取知识与智慧。使用 [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md) 中的格式。
 - `./learning-records/*.md`：学习记录目录，记录用户已经学会的内容。它们大致相当于软件开发中的架构决策记录（ADR）——记录不那么显而易见的经验教训和关键洞见，这些内容日后可能需要修订，或用于驱动后续会话。它们用于计算最近发展区（zone of proximal development）。文件命名为 `0001-<dash-case-name>.md`，编号每次递增。使用 [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md) 中的格式。
-- `./lessons/*.html`：课程目录。一节**课程（lesson）**是一份单一、自包含的 HTML 产出，教授一个与使命紧密相关、范围收得很窄的内容。它是此工作区中教学的基本单元。
+- `./lessons/*.html`：课程目录。一节**课程（lesson）**是一份引用工作区共享资源的 HTML 产出，教授一个与使命紧密相关、范围收得很窄的内容。它是此工作区中教学的基本单元。
 - `./assets/*`：跨课程共享的可复用**组件**。参见 [Assets](#assets)。
 - `NOTES.md`：一个草稿本，供你随手记下用户偏好或工作笔记。
 
@@ -45,7 +46,7 @@ argument-hint: "What would you like to learn about?"
 
 ## 课程
 
-课程是你最主要的产出——知识和技能抵达用户的单元。每节课程是一个自包含的 HTML 文件，保存到 `./lessons/`，命名为 `0001-<dash-case-name>.html`，编号每次递增。
+课程是你最主要的产出——知识和技能抵达用户的单元。工作区内每节课程是一个 HTML 入口文件，保存到 `./lessons/`，命名为 `0001-<dash-case-name>.html`，编号每次递增。
 
 课程应当**美观**——干净、可读的排版与布局——因为用户日后会回来复习。想想 Tufte。
 
@@ -68,6 +69,8 @@ argument-hint: "What would you like to learn about?"
 复用是默认，不是例外。在编写课程之前，先阅读 `./assets/`，基于已有组件构建。当课程需要某个新的、可复用的东西时，把它写成 `./assets/` 中的一个组件并链接它——绝不内联编写未来课程会重复的代码。
 
 共享样式表是每个工作区的第一个组件：每节课都链接它，这些课程因此看起来像一门一致的课程，而不是一堆一次性产物。组件库应随工作区一起成长。
+
+课程从 `lessons/` 以 `../assets/` 引用共享文件。用户要求单文件导出时只对导出副本内联脚本、样式和媒体，脱离工作区离线打开验证分页与测验。资料引用保留原链接。
 
 需要分页图时，把本 skill 的 `templates/diagram.css` 和 `templates/diagram.js` 复制到 `./assets/`，课程链接它们；不要每节课再复制或内联。图的设计规则见 [DIAGRAM-TEACHING.md](./DIAGRAM-TEACHING.md)。
 
@@ -111,7 +114,7 @@ argument-hint: "What would you like to learn about?"
 
 每一种都应基于**反馈循环**，用户在其中收到关于自己表现的反馈。这个反馈循环应尽可能紧凑——立即给出反馈，理想情况下自动给出。
 
-对于测验，每个选项的单词数（如可能，连同字符数）应完全相同。不要通过格式给用户任何关于答案的暗示。
+测验选项保持自然、长度相近、措辞和格式一致，避免泄露正确答案。
 
 ## 获得智慧
 

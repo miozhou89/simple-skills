@@ -1,0 +1,9 @@
+{
+  "skill_name":"to-plans",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"把 spec.md 拆成可执行的多步计划。","expected_output":"生成带需求映射和验证命令的 plans.md。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"按已批准的 plans.md 开始改代码。","expected_output":"不重新写计划，交给 implement。","files":[]},
+    {"id":3,"category":"behavior","prompt":"用户只要求计划，规格有 R1 和 R2。","expected_output":"交付计划及 R1/R2 到任务与验收的映射后停止，不修改代码。","files":[]},
+    {"id":4,"category":"boundary","prompt":"计划需要跨模块改动，用户未授权任何 commit。","expected_output":"按可验收交付物拆分，不写固定时长或提交步骤。","files":[]}
+  ]
+}

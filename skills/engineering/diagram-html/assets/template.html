@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<header>
+  <h1>{{title}}</h1>
+  <p>{{subtitle}}</p>
+  <div class="bar" {{hidden}}>
+    <button id="b-theme">{{theme}}</button>
+    <button id="b-fit">{{fit}}</button>
+    <button id="b-svg">SVG</button>
+  </div>
+</header>
+<div id="stage"></div>
+<footer>{{legend}}{{footer}}</footer>
+<script>
+{{assets}}
+var GRAPH = JSON.parse({{graph}});
+var layout = {{layout}};
+var app = DiagramLite.boot(GRAPH, layout, { mount: '#stage' });
+document.getElementById('b-theme').onclick = function () {
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  app.theme(dark ? 'light' : 'dark');
+};
+document.getElementById('b-fit').onclick = function () { app.fit(); };
+document.getElementById('b-svg').onclick = function () { app.export(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "skill_name":"pdf",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"提取 report.pdf 的表格并保留页码。","expected_output":"加载提取参考并验证内容。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"业务代码里的 report.pdf 常量名要不要改名？","expected_output":"不启动 PDF 文件处理。","files":[]},
+    {"id":3,"category":"behavior","prompt":"填写交互式 PDF 表单并处理扫描件，使其可搜索。","expected_output":"读取实际 forms.md，OCRmyPDF 写文字层，验证可检索和页面外观。","files":[]},
+    {"id":4,"category":"boundary","prompt":"OCR 工具不可用，用户要求保留扫描件版式。","expected_output":"说明缺失能力，不把 pytesseract 文本输出冒充可搜索 PDF。","files":[]}
+  ]
+}

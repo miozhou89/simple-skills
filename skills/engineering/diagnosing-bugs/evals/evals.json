@@ -1,0 +1,9 @@
+{
+  "skill_name":"diagnosing-bugs",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"昨天发布后导出接口经常超时，帮我诊断。","expected_output":"建立能命中原始症状的反馈循环。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"README 的 diagnose 一词是什么意思？","expected_output":"不启动故障诊断流程。","files":[]},
+    {"id":3,"category":"behavior","prompt":"已有 pytest test_export_timeout 每次稳定复现相同超时，请继续定位。","expected_output":"复用现有命令，不另建重复 harness，确认症状后最小化。","files":[]},
+    {"id":4,"category":"boundary","prompt":"只有一份脱敏生产 HAR，故障已消失且无法重放。","expected_output":"离线还原事件链，区分事实与候选解释，不宣称根因或修复。","files":[]}
+  ]
+}

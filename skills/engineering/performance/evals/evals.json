@@ -1,0 +1,9 @@
+{
+  "skill_name":"performance",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"这个接口吞吐不达标，帮我 profiling 并优化内存分配。","expected_output":"先建立基线再定位热点。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"昨天发布后响应突然变慢，请找出回归原因。","expected_output":"先走 diagnosing-bugs。","files":[]},
+    {"id":3,"category":"behavior","prompt":"基准显示 2% 改善，请判断优化是否有效。","expected_output":"检查重复测量、波动和端到端指标，不凭单次结果宣称提速。","files":[]},
+    {"id":4,"category":"boundary","prompt":"项目不是 Go，也没有 pprof，只有现有 JavaScript benchmark。","expected_output":"复用项目工具并固定环境，不强行安装 pprof。","files":[]}
+  ]
+}

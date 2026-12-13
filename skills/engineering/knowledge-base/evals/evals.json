@@ -1,0 +1,9 @@
+{
+  "skill_name":"knowledge-base",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"把团队数据指标整理成带来源、可信度和过期状态的知识库。","expected_output":"创建并校验结构化知识 bundle。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"这条 SQL 查询为什么慢？","expected_output":"不因讨论数据表而启动知识库工作流。","files":[]},
+    {"id":3,"category":"behavior","prompt":"创建一个无参数 Attested Computation，再添加年份和可选地区参数。","expected_output":"无参数合法，有参数逐项声明，runtime 必填，校验通过。","files":[]},
+    {"id":4,"category":"boundary","prompt":"项目级和全局级知识库同时存在，一个概念的 stale_after 缺少时区。","expected_output":"只选项目级，说明路径，时间警告在 strict 下失败，不伪造来源。","files":[]}
+  ]
+}

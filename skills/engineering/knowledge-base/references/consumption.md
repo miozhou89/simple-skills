@@ -100,7 +100,7 @@ Trust tier 由 `verified` 推导，不由 consumer 自定：
    - 从 `# Computation` 围栏或 `computation:` 路径读计算内容。
    - 如果 `now >= stale_after`，先标记过期；仍可运行，但结果要带警告。
 3. **Parameterize**
-   - 只为声明的 `parameters` 提供值，类型要匹配。
+   - `parameters` 省略或为 `[]` 时是合法的无参计算，跳过绑定。有参时只为声明的参数提供匹配类型的值，补齐必填项。
    - **不得**改写计算、替换表、增加过滤条件或改参数含义。Agent 的权限边界就是参数值。
 4. **Execute**
    - 按 `executor.resource` 的说明运行，返回 `executor.receipt` 声明的字段。
@@ -144,7 +144,8 @@ $kb show knowledge computations/revenue-ytd --json
 
 | 现象 | 处理 |
 | --- | --- |
-| 没有 `runtime` / `parameters` | 契约不完整；不要运行，先修 concept |
+| 缺少 `runtime` | 无法确定运行方式；不要运行，先修 concept |
+| 计算需要未声明的参数 | 暂停并核对契约，不自行补写参数 |
 | `attester` 不存在 | 不能确认 provenance/fidelity；不要把值当受证结果 |
 | receipt 缺少声明字段 | attestation 无法完成；视为失败 |
 | executed SQL 与 sanctioned computation 不一致 | **拒绝**该值 |

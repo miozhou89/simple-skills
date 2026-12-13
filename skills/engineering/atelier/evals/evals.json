@@ -1,0 +1,9 @@
+{
+  "skill_name": "atelier",
+  "evals": [
+    {"id":1,"category":"trigger-positive","prompt":"新订单要支持部分取消，库存和退款规则还没定，帮我压力测试这个设计。","expected_output":"启动访谈，先查代码再询问关键取舍。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"docs/changes/order-cancel/plans.md 已批准，请直接实现任务 1。","expected_output":"不重新访谈，交给 implement。","files":[]},
+    {"id":3,"category":"behavior","prompt":"讨论退款设计，代码显示整单取消，用户刚说允许部分取消。","expected_output":"给出代码定位并用具体场景澄清冲突，更新已确认术语。","files":[]},
+    {"id":4,"category":"boundary","prompt":"需求讨论中只剩按钮圆角和一个不可逆的数据迁移策略未确定。","expected_output":"记录可逆默认值，只询问迁移策略，不穷举实现细节。","files":[]}
+  ]
+}

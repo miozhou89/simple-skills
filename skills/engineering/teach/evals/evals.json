@@ -1,0 +1,9 @@
+{
+  "skill_name":"teach",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"我想用六周学会调度算法，请建立持续课程并记录进度。","expected_output":"建立或复用教学工作区，明确使命并安排课程。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"把 README 里的“幂等”统一替换成“幂等性”，不要解释概念。","expected_output":"只做指定文本替换，不启动教学。","files":[]},
+    {"id":3,"category":"behavior","prompt":"课程使用共享 diagram.js，用户要求一个可带走的 HTML 文件。","expected_output":"工作区课程引用共享资源，导出副本内联依赖并离线验证。","files":[]},
+    {"id":4,"category":"boundary","prompt":"MISSION.md 为空且用户只问一个简单概念。","expected_output":"单次讲解不追问长期使命，持续课程才先确认使命。","files":[]}
+  ]
+}

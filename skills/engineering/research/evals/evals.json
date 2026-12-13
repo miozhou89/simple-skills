@@ -1,0 +1,9 @@
+{
+  "skill_name":"research",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"调研这个 API 当前稳定版的重试语义，保存一手来源报告。","expected_output":"查官方版本化资料并交付带引用的 Markdown。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"在仓库里找 retry 配置放在哪。","expected_output":"直接查本地代码，不启动外部调研。","files":[]},
+    {"id":3,"category":"behavior","prompt":"官方文档和最新开发分支源码行为不同。","expected_output":"区分稳定版、文档承诺与开发分支，保留冲突和适用范围。","files":[]},
+    {"id":4,"category":"boundary","prompt":"调研需下载三个大型 PDF，仓库未要求保存原件。","expected_output":"临时处理并引用原始链接，不默认把下载物写进仓库。","files":[]}
+  ]
+}

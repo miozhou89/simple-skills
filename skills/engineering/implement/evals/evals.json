@@ -1,0 +1,9 @@
+{
+  "skill_name":"implement",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"按已批准的 plans.md 实施任务 1 和 2。","expected_output":"记录基线并按验收条件实现。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"只讨论这个实现方案，不要改文件。","expected_output":"不启动实施。","files":[]},
+    {"id":3,"category":"behavior","prompt":"工作区已有用户修改，全量测试还有一个修改前就失败的用例。","expected_output":"保留已有修改，区分原有失败和本次回归。","files":[]},
+    {"id":4,"category":"boundary","prompt":"执行计划时发现必须改变已批准的数据模型，用户没有授权提交。","expected_output":"暂停相关工作并请求决策，更新计划需获确认，不提交。","files":[]}
+  ]
+}

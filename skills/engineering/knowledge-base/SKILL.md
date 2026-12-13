@@ -1,6 +1,6 @@
 ---
 name: knowledge-base
-description: 创建、校验和消费 Markdown + YAML frontmatter 的知识库。当用户提到知识库/bundle、知识文档、数据目录/表/指标/计算口径、知识来源与可信度、verified/stale 状态、Attested Computation（受证计算），或要求搭建、检查、索引、查询、遍历知识库时使用；也用于把现有文档或元数据整理成 Agent 可渐进读取的结构。
+description: 当用户要求创建、整理、校验、索引或查询 Markdown + YAML frontmatter 知识库（knowledge bundle），或在该库中核查来源、信任层级、过期状态或受证计算时使用。一般文档编辑、查表和指标解释不触发。
 ---
 
 # 知识库
@@ -16,7 +16,7 @@ description: 创建、校验和消费 Markdown + YAML frontmatter 的知识库�
 - 项目级：`<repo>/docs/knowledge/`，`<repo>` 是最近的包含 `.git` 的祖先目录。
 - 全局级：`~/.agents/knowledge/`。
 
-读取：项目级存在就用项目级，否则用全局级；两级都存在也不合并，项目级胜出。创建库（`init`）：仓库内默认项目级，仓库外默认全局级。写入已有库（`new`/`log`）：按读取规则选库，两级都不存在时先 `init`。一次操作只用一个库，并明确告知实际路径。
+读取：项目级存在就用项目级，否则用全局级；两级都存在也不合并，项目级胜出。`init` 也优先使用已存在的默认库；两级都不存在时才在仓库内创建项目库、仓库外创建全局库。已有全局库时若要新建项目库，在仓库根显式执行 `knowledge.py init ./docs/knowledge`。写入已有库（`new`/`log`）：按读取规则选库，两级都不存在时先 `init`。一次操作只用一个库，并明确告知实际路径。
 
 命令中用 `-` 代替 `BUNDLE` 即按此规则解析（如 `knowledge.py list -`、`knowledge.py show - computations/revenue-ytd`）。`knowledge.py where [--json]` 输出解析结果；两级都不存在时退出 1。`init` 省略路径或传 `-` 时按写入规则创建默认库。不要在其他命令里自动创建知识库。
 
@@ -37,7 +37,7 @@ python3 <skill-dir>/scripts/knowledge.py new ./knowledge tables/orders \
   --description "One row per completed customer order." --tags sales,orders
 ```
 
-也可直接写文件；写前读 `references/format.md`，不要凭记忆拼字段。`type: Attested Computation` 会自动套计算模板，需要 `--runtime` 与 `--param`。
+也可直接写文件；写前读 `references/format.md`，不要凭记忆拼字段。`type: Attested Computation` 会自动套计算模板，必须提供 `--runtime`。无参计算合法，省略 `--param`；有参时每个参数传一次 `--param name:type[:required]`，例如 `--param year:integer --param region:string:optional`。
 
 ### 写文档的硬规则
 
@@ -48,7 +48,7 @@ python3 <skill-dir>/scripts/knowledge.py new ./knowledge tables/orders \
 - **时间**必须 ISO 8601 且带时区，如 `2026-06-30T14:00:00Z`；`stale_after` 是绝对时刻，不是 TTL。
 - **actor**：`generated.by` / `verified[].by` 用 `<producer>/<version>`、`human:<id>` 或 `process:<id>`；`human:` 前缀决定 trust tier，手写或人工确认的内容必须用它。
 - **生命周期**：`status` 取 `draft | stable | deprecated`，缺省 `stable`。
-- **受证计算是独立 concept**：`runtime` 必填，声明 `parameters`、`executor`、`attester`；计算放正文 `# Computation` 围栏或 `computation:` 文件。Agent 只能填参数值，禁止改写 computation；正文数字只有 attester 通过后才能作为结果。
+- **受证计算是独立 concept**：`runtime` 必填，按需声明 `parameters`（无参可省略或写 `[]`），建议声明 `executor`、`attester`；计算放正文 `# Computation` 围栏或 `computation:` 文件。Agent 只能填参数值，禁止改写 computation；正文数字只有 attester 通过后才能作为结果。
 - **禁止编造** `resource`、`sources`、时间或 `verified`。不知道就留空、标 `status: draft`，或用真实来源。
 
 写完执行：

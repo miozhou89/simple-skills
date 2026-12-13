@@ -1,0 +1,9 @@
+{
+  "skill_name":"skill-creator",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"帮我改进现有 skill 并校验打包。","expected_output":"保留名称，做最小修改并运行校验。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"这个普通 Python 函数怎么写单元测试？","expected_output":"不启动技能创建流程。","files":[]},
+    {"id":3,"category":"behavior","prompt":"只改一处失效链接，没有授权运行模型基准。","expected_output":"修复并做针对性检查，不自动跑完整 eval。","files":[]},
+    {"id":4,"category":"boundary","prompt":"frontmatter 的 name 和 description 都是空字符串。","expected_output":"quick_validate.py 失败，打包不生成归档。","files":[]}
+  ]
+}

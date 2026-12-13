@@ -6,7 +6,7 @@ Usage:
 
 The first argument can be either:
 - An unpacked directory containing the Office document XML files
-- A packed Office file (.docx/.pptx/.xlsx) which will be unpacked to a temp directory
+- A packed DOCX or PPTX file which will be unpacked to a temp directory
 
 Auto-repair fixes:
 - paraId/durableId values that exceed OOXML limits
@@ -19,20 +19,17 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from validators import DOCXSchemaValidator, PPTXSchemaValidator, RedliningValidator
-
-
 def main():
     parser = argparse.ArgumentParser(description="Validate Office document XML files")
     parser.add_argument(
         "path",
-        help="Path to unpacked directory or packed Office file (.docx/.pptx/.xlsx)",
+        help="Path to unpacked directory or packed Office file (.docx/.pptx)",
     )
     parser.add_argument(
         "--original",
         required=False,
         default=None,
-        help="Path to original file (.docx/.pptx/.xlsx). If omitted, all XSD errors are reported and redlining validation is skipped.",
+        help="Path to original DOCX or PPTX file. If omitted, all XSD errors are reported and redlining validation is skipped.",
     )
     parser.add_argument(
         "-v",
@@ -59,16 +56,16 @@ def main():
     if args.original:
         original_file = Path(args.original)
         assert original_file.is_file(), f"Error: {original_file} is not a file"
-        assert original_file.suffix.lower() in [".docx", ".pptx", ".xlsx"], (
-            f"Error: {original_file} must be a .docx, .pptx, or .xlsx file"
+        assert original_file.suffix.lower() in [".docx", ".pptx"], (
+            f"Error: {original_file} must be a .docx or .pptx file"
         )
 
     file_extension = (original_file or path).suffix.lower()
-    assert file_extension in [".docx", ".pptx", ".xlsx"], (
-        f"Error: Cannot determine file type from {path}. Use --original or provide a .docx/.pptx/.xlsx file."
+    assert file_extension in [".docx", ".pptx"], (
+        f"Error: Validation supports only .docx and .pptx files, got {file_extension or 'no extension'}"
     )
 
-    if path.is_file() and path.suffix.lower() in [".docx", ".pptx", ".xlsx"]:
+    if path.is_file() and path.suffix.lower() in [".docx", ".pptx"]:
         temp_dir = tempfile.mkdtemp()
         with zipfile.ZipFile(path, "r") as zf:
             zf.extractall(temp_dir)
@@ -77,6 +74,8 @@ def main():
         assert path.is_dir(), f"Error: {path} is not a directory or Office file"
         unpacked_dir = path
 
+    from validators import DOCXSchemaValidator, PPTXSchemaValidator, RedliningValidator
+
     match file_extension:
         case ".docx":
             validators = [
@@ -84,7 +83,7 @@ def main():
             ]
             if original_file:
                 validators.append(
-                    RedliningValidator(unpacked_dir, original_file, verbose=args.verbose, author=args.author)  
+                    RedliningValidator(unpacked_dir, original_file, verbose=args.verbose, author=args.author)
                 )
         case ".pptx":
             validators = [

@@ -368,7 +368,7 @@ A → B 的链接断言一种关系；具体是父子、引用、join、依赖�
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
 | `runtime` | **该类型必填** | 唯一决定「怎么跑」以及 `parameters` 含义的字段。例：`bigquery`、`postgres`、`dbt`、`python`、`Looker` |
-| `parameters` | 否 | Agent 可以填的具名类型化空洞，每项 `{name, type, required}`；绑定语义随 `runtime` |
+| `parameters` | 否 | 无参时省略或写 `[]`；有参时每项 `{name, type, required}`，绑定语义随 `runtime` |
 | `computation` | 否 | 计算文件路径；缺省时正文 `# Computation` 围栏就是计算 |
 | `executor` | 否 | `resource` 指向运行说明或代码；`receipt` 声明一次运行必须返回哪些字段（attester 检查的证据） |
 | `attester` | 否 | `resource` 指向确定性（无 LLM）代码，接收 receipt 返回 verdict；在 consumer 侧运行 |
@@ -561,5 +561,5 @@ usage_window: { from: 2026-06-01T00:00:00Z, to: 2026-06-30T00:00:00Z }
 - [ ] 正文脚注 label 都能在 `sources[].id` 中找到。
 - [ ] 内部链接目标存在；暂时不存在的链接已确认是有意留白。
 - [ ] `status` / `stale_after` 与内容真实状态一致。
-- [ ] 受证计算有 `runtime`、参数、executor、attester；计算只来自 sanctioned 来源。
+- [ ] 受证计算有 `runtime`，有参时声明 `parameters`；建议提供 `executor`、`attester`；计算只来自 sanctioned 来源。
 - [ ] 跑过 `validate`，`index --write`，需要时补 `log`。

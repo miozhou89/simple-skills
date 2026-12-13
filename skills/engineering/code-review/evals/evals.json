@@ -1,0 +1,9 @@
+{
+  "skill_name":"code-review",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"审查当前工作区未提交的实现，规格在 docs/changes/login/spec.md。","expected_output":"按 Standards 和 Spec 两轴评审工作区。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"这个函数为什么返回空字符串？","expected_output":"不启动完整双轴评审，直接调查代码。","files":[]},
+    {"id":3,"category":"behavior","prompt":"仓库有一个已暂存新文件、一个未暂存修改和一个未跟踪测试，请全部评审。","expected_output":"分别读取暂存、未暂存和未跟踪文件，不用空的三点 diff 判定无变更。","files":[]},
+    {"id":4,"category":"boundary","prompt":"当前文件混有任务开始前别人的改动和本次修改，历史里没有规格。","expected_output":"标明范围不确定和行为依据受限，不清理或暂存，不猜需求。","files":[]}
+  ]
+}

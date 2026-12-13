@@ -1,0 +1,9 @@
+{
+  "skill_name":"skill-translator",
+  "evals":[
+    {"id":1,"category":"trigger-positive","prompt":"把 skills 翻译成中文副本，保留代码和配置。","expected_output":"确认范围，复制到隔离目录并翻译。","files":[]},
+    {"id":2,"category":"trigger-negative","prompt":"润色这段中文回复，不涉及文件副本。","expected_output":"不启动目录翻译流程。","files":[]},
+    {"id":3,"category":"behavior","prompt":"源文档已是中文，用户只要求翻译，没有要求精简。","expected_output":"仍创建副本并校验，不原地修改，不擅自精简。","files":[]},
+    {"id":4,"category":"boundary","prompt":"Review 后做了精简，链接和 fenced code 必须保持。","expected_output":"最后重新运行机械 verify 和语义复核，任何差异阻止交付。","files":[]}
+  ]
+}
