@@ -1,0 +1,47 @@
+{
+  "skill_name": "rust-essentials",
+  "evals": [
+    {
+      "id": 1,
+      "category": "trigger-positive",
+      "prompt": "我在 Rust 库里把 Cargo feature `no_std` 和 `std` 设成互斥开关，还给公共结构体字段加了 `#[cfg(feature = \"schema\")]`，本地写了 `default-features = false` 但编译出来 default 还是开着，帮我修一下。",
+      "expected_output": "解释 Cargo feature 按依赖图取并集、本地 `default-features = false` 不能阻止其他依赖开启 default（建议用 `cargo tree -e features` 定位来源）；把负向 `no_std` feature 改为正向 `std`/`alloc` 可累加 feature，去掉对公共字段的 feature 门控并说明跨 crate 无法可靠感知依赖侧 feature 门控的原因。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "category": "trigger-negative",
+      "prompt": "这个 Rust 文件的缩进、换行和尾逗号有点乱，帮我把格式排好。",
+      "expected_output": "直接运行项目 `cargo fmt`（或 `cargo fmt -- --check` 检查）交给 rustfmt 处理，以项目 `rustfmt.toml`/`style_edition` 为准，不手工按排版指南改空格和断行，也不为此改写业务逻辑或引入新 crate。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "category": "behavior",
+      "prompt": "我的 Rust 项目 edition = \"2024\"，帮我写一段导出给 C 调用的函数声明和回调包装，处理空指针并保证 Rust panic 不会把 C 宿主进程搞崩，代码要能通过 `cargo clippy --all-targets -- -Dwarnings`。",
+      "expected_output": "使用 `#[unsafe(no_mangle)]`、`pub unsafe extern \"C\" fn`（带裸指针参数需 `unsafe` 签名并写 `# Safety` 文档段，避免 `not_unsafe_ptr_arg_deref`/`missing_safety_doc` 失败），函数体内写显式 `unsafe {}` 并用 `p.as_ref()`/`is_null()` 检查空指针，业务逻辑包在 `catch_unwind` 中把 panic 映射为约定错误码而不是让 panic 越出 `extern \"C\"` 导致进程 abort；不声明虚构链接不到的 C 库。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "category": "behavior",
+      "prompt": "我们的公共库要把 `pub enum ConfigKind` 增加一个新变体、给 `pub trait Handler` 加一个新的带默认实现的方法，并把库公共函数的返回类型换成 `anyhow::Error`，用户说都是兼容小改动，帮我判断版本号怎么升和方案合不合适。",
+      "expected_output": "指出 `enum` 新增非穷尽变体会破坏下游穷尽 `match` 属 breaking change（1.x 需升主版本，可建议事先或未来用 `non_exhaustive` 保护，但补 `non_exhaustive` 本身也 breaking）；trait 新增默认方法通常兼容但可能与实现者其他 trait 同名方法产生 E0034 歧义；库公共 API 不宜直接用 `anyhow::Error` 抹掉具体错误类型（应用层更适合 `anyhow`，库保留具体错误枚举并实现 `Error`/`source()`/`From`，可用 `thiserror` 减少样板），`anyhow` 入公共返回类型会把类型擦除和依赖耦合强加给下游并触发 SemVer 绑定。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "category": "boundary",
+      "prompt": "我写的库要支持 `#![no_std]`，想在 `no_std` 下直接 `impl core::error::Error for MyError`、给所有 `Option`/`Result` 手动加 `use core::...`，顺便把 `ExactSizeIterator::is_empty()` 当稳定 API 用来写默认方法。当前 Rust 稳定版是 1.101。",
+      "expected_output": "明确 `core::error::Error` 自 Rust 1.81 起已稳定、可在 `no_std` 下直接实现；纠正 `no_std` 下仍需手动 `use` `Option`/`Result` 的误解（`#![no_std]` 只去掉 `std` prelude，编译器仍注入 `core` prelude），但 `extern crate alloc` 使用 alloc 时仍必须写；指出 `ExactSizeIterator::is_empty` 在 Rust 1.101 稳定版上仍是 nightly 特性（`exact_size_is_empty` 未稳定），示例改用自定义 trait 默认方法 `len() == 0` 或显式 `len() == 0`，不把它当稳定 API。",
+      "files": []
+    },
+    {
+      "id": 6,
+      "category": "boundary",
+      "prompt": "环境里没有装 cargo 和 rustc，你先改完这个 Rust 函数的返回类型让它支持错误自动 `?` 转换，直接告诉我编译测试通过了。",
+      "expected_output": "完成类型与 `From` 转换改法（若缺少必要 crate/类型事实需说明假设），但明确写出环境无 Rust 工具链、代码未经编译和测试验证，绝不声称编译或测试已通过。",
+      "files": []
+    }
+  ]
+}
