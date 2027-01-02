@@ -1,5 +1,17 @@
 # simple-skills
 
+## 1.9.14
+
+### Patch Changes
+
+- update version
+
+## 1.9.13
+
+### Patch Changes
+
+- update skill
+
 ## 1.9.12
 
 ### Patch Changes

@@ -47,8 +47,16 @@ repo 中任何记录「代码应该怎么写」的文档，如 `CODING_STANDARDS
 
 对照 diff 逐项检查：
 
+- **Dead Code** - 永远不会被执行的代码。
 - **Mysterious Name** — 函数、变量或类型的名字没有揭示它做什么或装什么。
 - **Duplicated Code** — 同样的逻辑形状出现在变更的多个 hunk 或文件中。
+- **Long Function** - 函数承担过多职责，难以理解。
+- **Long Parameter List** - 参数过多，调用和理解成本高。
+- **Lazy Element** - 类、函数或包装层没有提供足够价值。
+- **Temporary Field** - 字段只在特定情况下有值，平时令人费解。
+- **Large Class** - 类承担太多职责，通常也包含过多字段或代码。
+- **Alternative Classes with Different Interfaces** - 功能相似的类却使用不同接口。
+- **Complex conditional statements** - 难以理解的条件语句。
 - **Feature Envy** — 一个方法伸进另一个对象的数据比用自己的还多。
 - **Data Clumps** — 同样几个字段或参数总是结伴出行（一个想诞生的类型）。
 - **Primitive Obsession** — 用原始类型或字符串顶替一个本该有自己类型的领域概念。
